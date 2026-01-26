@@ -1,20 +1,19 @@
 # Plot π (Pi)
 
-### 🎨 Visualizing the Digits of π (Pi)
+### Visualizing the Digits of π (Pi)
 
-A simple project to generate a graphical representation of π using a spiral grid.
-
----
-
-### 📌 How It Works
-
-- Computes spiral grid coordinates.
-- Maps each digit of π to a corresponding spiral position.
-- Assigns a color to each coordinate based on the digit (0–9).
-- Plots the result as an image.
+A minimalist visualization that maps the digits of π onto a perfectly spaced Archimedean spiral.
 
 ---
 
-### 🖼️ Output
+### How It Works
 
-![Output](output.JPG)
+- Start: The sequence begins at the center \((0,0)\).
+- Path: Follows the formula \(r=b\theta \), growing linearly outward.
+- Plot: Each dot represents one digit of π, colored by its value.
+
+---
+
+### Output
+
+![Output](output.png)

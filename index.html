@@ -4,26 +4,7 @@
 <body>
 <canvas id="canvas"></canvas>
 
-<script src="js/coordinate.js"></script>
-<script src="js/utils.js"></script>
-<script src="js/main.js"></script>
 <script src="js/pi.js"></script>
-
-<script>
-    const canvas = document.getElementById("canvas");
-    const offsetX = canvas.width / 2;
-    const offsetY = canvas.height / 2;
-    const ctx = canvas.getContext("2d");
-
-    for (let i = 0; i < coordinates.length; i++) {
-        const coordinate = coordinates[i];
-        const nthDigitOfPi = getDigitOfPiByIndex(i);
-        console.log(nthDigitOfPi);
-        const color = getColorForIndex(nthDigitOfPi);
-        console.log(color);
-        ctx.fillStyle = color;
-        ctx.fillRect(offsetX + coordinate.x, offsetY + coordinate.y, 1, 1);
-    }
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>

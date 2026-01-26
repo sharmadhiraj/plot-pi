@@ -1,36 +1,33 @@
-const rounds = 130;
-let totalDigits = ((rounds * (rounds + 1)) / 2) * 8 + 1;
-console.log(totalDigits);
-if (totalDigits > 99999) {
-    totalDigits = 99999;
-}
-const coordinates = [];
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
 
-let x = 0,
-    y = 0,
-    dx = 0,
-    dy = 0,
-    round = 0;
+const totalDigits = 6000;
+const gapBetweenArms = 24;
+const dotSpacing = 16;
+const baseDotSize = 8;
 
-while (coordinates.length < totalDigits) {
-    x = x + dx;
-    y = y + dy;
-    let coordinate = new Coordinate(round, x, y);
-    coordinates.push(coordinate);
+size = window.innerWidth
+canvas.width = size;
+canvas.height = size;
+const cx = canvas.width / 2;
+const cy = canvas.height / 2;
 
-    dx = dy = 0;
-    if (!isEndOfRound(coordinate)) {
-        if (isBottom(coordinate)) {
-            dx = 1;
-        } else if (isRight(coordinate)) {
-            dy = 1;
-        } else if (isTop(coordinate)) {
-            dx = -1;
-        } else if (isLeft(coordinate)) {
-            dy = -1;
-        }
-    } else {
-        round++;
-        dy = -1;
-    }
+const b = gapBetweenArms / (2 * Math.PI);
+
+for (let i = 0; i < totalDigits; i++) {
+    const digit = getDigitOfPiByIndex(i);
+
+    const s = i * dotSpacing;
+    const theta = Math.sqrt((2 * s) / b);
+
+    const radius = b * theta;
+    const x = cx + Math.cos(theta) * radius;
+    const y = cy + Math.sin(theta) * radius;
+
+    const hue = digit * 36;
+    ctx.fillStyle = `hsl(${hue}, 70%, 55%)`;
+
+    ctx.beginPath();
+    ctx.arc(x, y, baseDotSize, 0, Math.PI * 2);
+    ctx.fill();
 }
