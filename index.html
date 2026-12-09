@@ -1,10 +1,46 @@
+<!doctype html>
 <html lang="en">
-<title>Plot PI</title>
-<link href="assets/styles.css" rel="stylesheet"/>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plot π: the digits of pi on a spiral</title>
+    <meta name="description" content="Interactive visualization of the digits of pi on an Archimedean spiral. Each dot is one digit, colored by value. Hover a dot to see its position.">
+    <link rel="canonical" href="https://sharmadhiraj.github.io/plot-pi/">
+    <meta property="og:title" content="Plot π: the digits of pi on a spiral">
+    <meta property="og:description" content="Each dot is one digit of pi, placed on an evenly spaced Archimedean spiral and colored by value.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sharmadhiraj.github.io/plot-pi/">
+    <meta property="og:image" content="https://sharmadhiraj.github.io/plot-pi/output.png">
+    <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"WebApplication","name":"Plot π","description":"Interactive visualization of the digits of pi on an Archimedean spiral.","url":"https://sharmadhiraj.github.io/plot-pi/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
+    <link href="assets/styles.css" rel="stylesheet">
+</head>
 <body>
-<canvas id="canvas"></canvas>
-
-<script src="js/pi.js"></script>
-<script src="js/main.js"></script>
+<main>
+    <canvas id="canvas" aria-label="Digits of pi plotted on a spiral" role="img"></canvas>
+    <form id="controls" aria-label="Plot settings" onsubmit="return false">
+        <h1>Plot π</h1>
+        <label>Digits <input id="digits" type="range" min="100" max="10000" step="100"></label>
+        <label>Arm gap <input id="gap" type="range" min="1.1" max="4" step="0.1"></label>
+        <label>Dot size <input id="dot" type="range" min="0.15" max="0.8" step="0.05"></label>
+        <label>Colors
+            <select id="mode">
+                <option value="rainbow">By digit</option>
+                <option value="mono">Single color</option>
+            </select>
+        </label>
+        <label>Highlight
+            <select id="highlight">
+                <option value="all">All digits</option>
+                <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option><option>9</option>
+            </select>
+        </label>
+        <button id="download" type="button">Download PNG</button>
+    </form>
+    <div id="tooltip" role="status" hidden></div>
+</main>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
