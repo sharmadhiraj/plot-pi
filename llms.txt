@@ -1,0 +1,30 @@
+# Plot π
+
+> Interactive browser visualization of the digits of pi on an evenly spaced Archimedean spiral. Static page, no build step, no dependencies.
+
+## When to use
+
+- Use it when you want to see or embed a picture of pi's digits, or need a small canvas spiral layout example.
+- Not for computing pi: the first 10,000 decimals are a fixed string in js/pi.js.
+
+## Run
+
+Serve the folder with any static server (ES modules need http, not file://), for example `python3 -m http.server`, then open the page. Tests: `node --test`.
+
+## Code
+
+- js/spiral.js: pure functions `spiralPoints(count, gap)`, `spiralRadius(points)`, `digitColor(digit, mode, dimmed)`, `nearestPoint(points, x, y, maxDistance)`, `parseSettings(search)`, `settingsToSearch(settings)`.
+- js/pi.js: `getDigitOfPiByIndex(n)` (0 is the first decimal) and `maxDigits`.
+- js/main.js: canvas drawing, controls, hover tooltip, PNG download.
+
+## Example
+
+```js
+import {spiralPoints} from "./js/spiral.js";
+const points = spiralPoints(6000, 1.5); // unit spacing between dots, arm gap 1.5
+```
+
+## Links
+
+- [README](https://github.com/sharmadhiraj/plot-pi/blob/master/README.md)
+- [Live demo](https://sharmadhiraj.github.io/plot-pi/)
