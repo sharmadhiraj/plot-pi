@@ -1,0 +1,10 @@
+{
+  "name": "plot-pi",
+  "private": true,
+  "description": "Interactive visualization of the digits of pi on an Archimedean spiral.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
